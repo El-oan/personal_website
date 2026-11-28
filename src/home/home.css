@@ -348,6 +348,11 @@ html {
   margin-bottom: 0;
 }
 
+.home-wrapper[data-theme='light'] .intro-typewriter {
+  color: #0f172a;
+  font-weight: 450;
+}
+
 .home-wrapper strong {
   color: var(--text-primary);
   font-weight: 600;
@@ -509,6 +514,11 @@ html {
       rgba(255, 255, 255, 0) 100%);
   --tag-bg: rgba(15, 23, 42, 0.03);
   --tag-border: rgba(15, 23, 42, 0.14);
+}
+
+.card-buttons {
+  display: flex;
+  gap: 8px;
 }
 
 .home-wrapper .card-button {

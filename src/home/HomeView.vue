@@ -98,13 +98,12 @@
             class="card-logo"
             loading="lazy"
           />
-          <div class="card-title">Karacter — define Chinese</div>
+          <div class="card-title">Karacter app</div>
           <div class="card-meta">iOS • 25k+ LOC • Live on the App Store</div>
           <div class="card-desc">
             An offline Chinese learning helper with character drawing recognition, HSK 3.0 labeling, AI-powered sentence
-            analysis. You can search for any Chinese word, expression, pinyin, English term — or hand-draw any character
-            you want to learn more about. Pronunciations are available, as well as the correct stroke order. No internet
-            connection nor VPN required.
+            analysis. Search for any Chinese word, pinyin, English term — or hand-draw any character
+            you want to learn more about. Add <strong>words to your lockscreen</strong> for daily reviewing.
           </div>
           <div class="tags-row">
             <div class="tags">
@@ -113,24 +112,34 @@
               <span class="tag">XCode</span>
               <span class="tag">Coffee</span>
             </div>
-            <a
-              class="card-button"
-              href="https://karacter.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              website
-            </a>
+            <div class="card-buttons">
+              <a
+                class="card-button"
+                href="https://apps.apple.com/us/app/%E6%96%87-character/id6747664971"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                download
+              </a>
+              <a
+                class="card-button"
+                href="https://karacter.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                website
+              </a>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">Radar Points Cloud ML Classification</div>
+          <div class="card-title">Radar ML classification</div>
           <div class="card-meta">Deep Learning • School semester project</div>
           <div class="card-desc">
             Reproduced, tweaked, and benchmarked several architectures for classifying 3D radar point clouds into human-activity
-            classes (sitting, boxing, etc...). Focused primarily on PointNet and DGCNN (graph-based) variants. 
-            Experimented with Attention layers, muon optimizer, weight decay, BN momentum, and hyperparameters space search.
+            classes (sitting, boxing, etc...). Focused primarily on <strong>PointNet</strong> and DGCNN (graph-based) variants. 
+            Experimented with Attention layers, <strong>muon optimizer</strong>, weight decay, BN momentum, and hyperparameters space search.
           </div>
           <div class="tags-row">
             <div class="tags">
@@ -201,8 +210,8 @@
         <div class="card-title">Mistral Hackathon</div>
         <div class="card-meta">Weekend Competition • September 2025 • 1500+ LOC</div>
         <div class="card-desc">
-          Competed in a Mistral AI hackathon. Explored and developed Model Context
-          Protocol (MCP) connectors enabling LLMs to call external tools and pipelines. Built a demo using Spotify,
+          Competed in a Mistral AI hackathon. Explored and developed <strong>Model Context
+          Protocol (MCP)</strong> connectors enabling LLMs to call external tools and pipelines. Built a demo using Spotify,
           Genius, and Wikipedia APIs to add music tooling to "Le Chat" AI model.
         </div>
         <div class="tags-row">
@@ -230,7 +239,7 @@
             class="card-logo"
             loading="lazy"
           />
-          <div class="card-title">Fintech data Internship</div>
+          <div class="card-title">Fintech AI intern</div>
           <div class="card-meta">Magen Financial • New York • Sep 2026 - Feb 2027</div>
           <div class="card-desc">
             Joining Magen Financial in New York for a six-month internship, applying my machine-learning and
@@ -245,7 +254,7 @@
             class="card-logo"
             loading="lazy"
           />
-          <div class="card-title">Data engineering Internship</div>
+          <div class="card-title">Data engineering intern</div>
           <div class="card-meta">Forvis Mazars • Paris • Sep 2025 - Jan 2026</div>
           <div class="card-desc">
             Worked as a Data Engineer and Full-Stack Developer on mutiple client and internal projects.
@@ -422,9 +431,9 @@ const typedSectionTitles = reactive({
 });
 
 const introText = [
-  "Hi! I'm a 23-year-old engineering student at CentraleSupélec Paris-Saclay, graduating in 2027. I studied a semester in Shanghai and I am currently based in Paris.",
+  "Hi! I'm a 23-year-old engineering student at CentraleSupélec Paris-Saclay.",
   "I love machine learning, languages and design. I speak English and French, and I'm learning Chinese (Russian too, but if I start a Russian sentence I end up speaking Chinese).",
-  "I spent most of my life in the west of France, and 6 months in China. I love to travel around. Do not hesitate to reach out!"
+  "I spent most of my life in the west of France, and 6 months in China. I am currenlty working in New York. I love to travel around. Do not hesitate to reach out!"
 ].join('\n\n');
 const sectionTitleText = {
   experiences: 'Experiences',
