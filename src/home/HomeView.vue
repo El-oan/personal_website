@@ -353,6 +353,43 @@
         </div>
       </div>
 
+      <div class="divider"></div>
+
+      <div id="posters" class="section">
+        <h2 data-section-title="posters">
+          {{ typedSectionTitles.posters }}
+        </h2>
+        <p>Here are some designs that speak to me. Click on one to see it better.</p>
+
+        <div class="card poster-card">
+          <div
+            ref="posterStrip"
+            class="poster-strip"
+            role="list"
+            @mouseenter="posterHover = true"
+            @mouseleave="posterHover = false"
+            @focusin="posterHover = true"
+            @focusout="posterHover = false"
+            @touchstart.passive="posterHover = true"
+            @touchend.passive="posterHover = false"
+          >
+            <button
+              v-for="poster in posters"
+              :key="poster.id"
+              type="button"
+              class="poster-thumb"
+              :class="{ 'is-selected': selectedPosterId === poster.id }"
+              :aria-label="`View ${poster.title}`"
+              :aria-pressed="selectedPosterId === poster.id"
+              role="listitem"
+              @click="selectedPosterId = selectedPosterId === poster.id ? null : poster.id"
+            >
+              <img :src="poster.src" :alt="`${poster.title} poster`" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="footer">
         <p>
           Favicon designed by <a href="https://readymag.website/u1139024403/5218555/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn_c3mcIRik0vZ08Jpc-bp6XNRk47TOwt_ZzAqnGqCemrG5qnD6XUge_j3lsc_aem__m7zC50WEINizWnxMA-ShA" target="_blank" rel="noopener noreferrer">my sister</a>
@@ -360,11 +397,46 @@
         <img src="/homepage/favicon.jpeg" alt="Favicon" class="footer-icon" />
       </div>
     </div>
+    <div
+      v-if="selectedPoster"
+      class="poster-modal"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="selectedPoster.title"
+      @click.self="selectedPosterId = null"
+    >
+      <button type="button" class="poster-nav poster-nav--prev" aria-label="Previous poster" @click="showAdjacentPoster(-1)">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="poster-modal-content">
+        <div class="poster-modal-block poster-modal-image">
+          <img :src="selectedPoster.src" :alt="`${selectedPoster.title} poster`" />
+        </div>
+        <div class="poster-modal-block poster-modal-info">
+          <button type="button" class="poster-close" aria-label="Close poster" @click="selectedPosterId = null">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="card-title">{{ selectedPoster.title }}</div>
+          <div class="card-meta">{{ selectedPoster.author }}<template v-if="selectedPoster.year"> • {{ selectedPoster.year }}</template></div>
+          <div class="card-desc">{{ selectedPoster.description }}</div>
+          <p class="poster-note">Images © their respective owners. Contact me for removal.</p>
+        </div>
+      </div>
+      <button type="button" class="poster-nav poster-nav--next" aria-label="Next poster" @click="showAdjacentPoster(1)">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onBeforeUnmount, onMounted } from 'vue';
+import { ref, reactive, computed, watch, onBeforeUnmount, onMounted } from 'vue';
 import posthog from 'posthog-js';
 
 const trackConnect = (platform) => {
@@ -417,17 +489,142 @@ function setTheme(nextTheme) {
 const bgCanvas = ref(null);
 const isNavOpen = ref(false);
 const activeSection = ref('about');
+const posters = [
+  {
+    id: 'rivers',
+    src: '/posters/rivers.jpg',
+    title: 'Print Exhibition in London',
+    author: 'Kiyoshi Awazu',
+    year: '1981',
+    description:
+      'Offset print on paper, 103 × 72.8 cm. Commissioned by the 50 Earlham St. Gallery, London; printed by Toppan Printing Co., Ltd. Designed in 1981, reprinted in 1989. Catalogue data from M+, Hong Kong.'
+  },
+  {
+    id: 'sunrise',
+    src: '/posters/sunrise.jpg',
+    title: 'Pleats Please Issey Miyake: Elfin Light',
+    author: 'Mitsuo Katsui',
+    year: '1997',
+    description:
+      'Poster for the Pleats Please collection by Issey Miyake, from the "elfin light" series. Date and title per the Stedelijk Museum catalogue and secondary sources.'
+  },
+  {
+    id: 'camel',
+    src: '/posters/camel.jpg',
+    title: 'Biosphere',
+    author: 'Ryohei Kojima',
+    year: '1990',
+    description:
+      'From Kojima\'s "Biosphere" environmental poster series. Printed caption: "Sand castles have no kings". Scanned from 100 Graphic Designers of the World. Idea Special Edition.'
+  },
+  {
+    id: 'kabuki',
+    src: '/posters/kabuki.jpg',
+    title: 'Kabuki',
+    author: 'Kumi Sugaï',
+    year: '1958',
+    description:
+      'Oil on canvas, 57 1/2 × 44 5/8 in. The Museum of Modern Art, New York. Sweeping brushstrokes form shapes that evoke the costumed figures of Kabuki theatre.'
+  },
+  {
+    id: 'fish',
+    src: '/posters/fish.jpg',
+    title: 'New Music Media, New Magic Media',
+    author: 'Koichi Sato',
+    year: '1974',
+    description:
+      'Silkscreen, 40 1/2 × 28 3/4 in (102.9 × 73 cm). The Museum of Modern Art, New York. Gift of the designer. Object number 819.1983.'
+  },
+  {
+    id: 'sword',
+    src: '/posters/sword.jpg',
+    title: 'Conversation With Landscape',
+    author: 'Koichi Sato',
+    year: '1982–83',
+    description:
+      'Offset lithograph, 28 5/8 × 20 1/4 in (72.8 × 51.4 cm). The Museum of Modern Art, New York. Poster for an Ikebana Ohara-ryu exhibition at Nihonbashi Takashimaya, Tokyo.'
+  }
+];
+const selectedPosterId = ref(null);
+const posterStrip = ref(null);
+const posterHover = ref(false);
+const POSTER_SCROLL_SPEED_PX_S = 14;
+let posterScrollFrame = null;
+
+function startPosterAutoScroll() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let position = null;
+  let direction = 1;
+  let lastTime = null;
+
+  const step = (time) => {
+    posterScrollFrame = window.requestAnimationFrame(step);
+    const el = posterStrip.value;
+    const dt = lastTime === null ? 0 : Math.min(time - lastTime, 64);
+    lastTime = time;
+    if (!el) return;
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+
+    if (posterHover.value || selectedPosterId.value) {
+      position = null; // resync with wherever the user left it
+      return;
+    }
+    if (position === null) position = el.scrollLeft;
+
+    position += direction * POSTER_SCROLL_SPEED_PX_S * (dt / 1000);
+    if (position >= maxScroll) {
+      position = maxScroll;
+      direction = -1;
+    } else if (position <= 0) {
+      position = 0;
+      direction = 1;
+    }
+    el.scrollLeft = position;
+  };
+
+  posterScrollFrame = window.requestAnimationFrame(step);
+}
+
+onMounted(startPosterAutoScroll);
+onBeforeUnmount(() => {
+  if (posterScrollFrame) window.cancelAnimationFrame(posterScrollFrame);
+});
+function showAdjacentPoster(step) {
+  const index = posters.findIndex((poster) => poster.id === selectedPosterId.value);
+  if (index === -1) return;
+  selectedPosterId.value = posters[(index + step + posters.length) % posters.length].id;
+}
+function handlePosterKeydown(event) {
+  if (!selectedPosterId.value) return;
+  if (event.key === 'Escape') selectedPosterId.value = null;
+  else if (event.key === 'ArrowLeft') showAdjacentPoster(-1);
+  else if (event.key === 'ArrowRight') showAdjacentPoster(1);
+}
+watch(selectedPosterId, (id) => {
+  document.body.style.overflow = id ? 'hidden' : '';
+});
+onMounted(() => window.addEventListener('keydown', handlePosterKeydown));
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handlePosterKeydown);
+  document.body.style.overflow = '';
+});
+const selectedPoster = computed(() => posters.find((poster) => poster.id === selectedPosterId.value) || null);
 const sectionLinks = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'experiences', label: 'Experiences' },
   { id: 'education', label: 'Education' },
-  { id: 'connect', label: 'Reach Out' }
+  { id: 'connect', label: 'Reach Out' },
+  { id: 'posters', label: 'Posters' }
 ];
 const typedSectionTitles = reactive({
   experiences: '',
   education: '',
-  connect: ''
+  connect: '',
+  posters: ''
 });
 
 const introText = [
@@ -438,7 +635,8 @@ const introText = [
 const sectionTitleText = {
   experiences: 'Experiences',
   education: 'Education',
-  connect: 'Connect'
+  connect: 'Connect',
+  posters: 'Posters'
 };
 const SECTION_TITLE_TYPE_INTERVAL_MS = 48;
 const GRID_LAYER_COUNT = 10;
